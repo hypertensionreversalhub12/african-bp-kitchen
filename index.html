@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>African BP Kitchen — 30-Day Meal Plan, Videos & AI Coach</title>
+  <meta name="theme-color" content="#064e3b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="African BP Kitchen" />
+  <link rel="manifest" href="data:application/manifest+json,{&quot;name&quot;:&quot;African BP Kitchen&quot;,&quot;short_name&quot;:&quot;BP Kitchen&quot;,&quot;start_url&quot;:&quot;.&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;background_color&quot;:&quot;#fdfbf7&quot;,&quot;theme_color&quot;:&quot;#064e3b&quot;}" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            cream: '#fdfbf7',
+            creamSoft: '#f5f1e8',
+            emeraldDeep: '#064e3b',
+            emeraldBrand: '#059669',
+            emeraldLight: '#d1fae5',
+            slateDeep: '#0f172a',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #fdfbf7;
+      color: #0f172a;
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .video-frame { aspect-ratio: 16 / 9; width: 100%; border: 0; border-radius: 0.75rem; }
+
+    @media print {
+      body { background: #ffffff !important; color: #000 !important; }
+      aside, nav, #mobile-nav, #toast, #ai-fab, #ai-drawer, .no-print { display: none !important; }
+      main { margin: 0 !important; padding: 0 !important; width: 100% !important; max-width: 100% !important; }
+      .tab-section { display: none !important; }
+      #section-market { display: block !important; }
+      .print-break { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row">
+
+  <!-- Desktop Sidebar Navigation (Cleanly Grouped) -->
+  <aside class="hidden md:flex md:flex-col md:w-64 lg:w-72 bg-emeraldDeep text-white fixed inset-y-0 left-0 z-30 shadow-xl no-print">
+    <div class="p-6 border-b border-emerald-800/70">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emeraldBrand flex items-center justify-center shadow-md shrink-0">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.5-3.2-8-6.7-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 4.3-3.5 7.8-8 11z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v5l3 2" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg leading-tight tracking-tight">African BP Kitchen</h1>
+          <p class="text-xs text-emerald-200">30-Day Nigerian Meal System</p>
+        </div>
+      </div>
+    </div>
+
+    <nav class="flex-1 p-4 space-y-4 overflow-y-auto" id="desktop-nav">
+      <div class="space-y-1">
+        <p class="px-3 text-[10px] font-bold uppercase tracking-wider text-emerald-300/80 mb-1">Core Plan</p>
+        <button data-tab="home" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all bg-emerald-800/80 text-white">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          Dashboard
+        </button>
+        <button data-tab="plan" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all text-emerald-100 hover:bg-emerald-800/50">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          30-Day Meal Plan
+        </button>
+        <button data-tab="avoid" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all text-emerald-100 hover:bg-emerald-800/50">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+          What to Avoid
+        </button>
+        <button data-tab="swaps" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all text-emerald-100 hover:bg-emerald-800/50">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+          Food Swaps Guide
+        </button>
+        <button data-tab="cheatsheet" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all text-emerald-100 hover:bg-emerald-800/50">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          Portion & Spice Guide
+        </button>
+      </div>
+
+      <div class="space-y-1">
+        <p class="px-3 text-[10px] font-bold uppercase tracking-wider text-emerald-300/80 mb-1">Videos & Practice</p>
+        <button data-tab="video" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all text-emerald-100 hover:bg-emerald-800/50">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Bonus Video Training
+        </button>
+        <button data-tab="recipes" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all text-emerald-100 hover:bg-emerald-800/50">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          Short Recipe Videos
+        </button>
+        <button data-tab="yoga" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all text-emerald-100 hover:bg-emerald-800/50">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          Yoga & Breathing
+        </button>
+      </div>
+
+      <div class="space-y-1">
+        <p class="px-3 text-[10px] font-bold uppercase tracking-wider text-emerald-300/80 mb-1">Tools</p>
+        <button data-tab="market" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all text-emerald-100 hover:bg-emerald-800/50">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+          Market List Sheet
+        </button>
+        <button data-tab="tracker" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all text-emerald-100 hover:bg-emerald-800/50">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          BP & Habit Tracker
+        </button>
+        <button data-tab="ai" class="nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all text-amber-300 hover:bg-emerald-800/50">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+          AI Kitchen Assistant
+        </button>
+      </div>
+    </nav>
+
+    <div class="p-4 border-t border-emerald-800/70 space-y-2">
+      <button onclick="openEmailModal()" class="w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slateDeep font-semibold text-sm flex items-center justify-center gap-2 transition-colors shadow">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        Daily Health Tips
+      </button>
+      <p class="text-[11px] text-emerald-200/80 text-center pt-1">Save this app to your Home Screen</p>
+    </div>
+  </aside>
+
+  <!-- Mobile Top Header -->
+  <header class="md:hidden bg-emeraldDeep text-white px-4 py-3 sticky top-0 z-20 flex items-center justify-between shadow-md no-print">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-emeraldBrand flex items-center justify-center">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.5-3.2-8-6.7-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 4.3-3.5 7.8-8 11z" />
+        </svg>
+      </div>
+      <div>
+        <h1 class="font-bold text-base leading-tight">African BP Kitchen</h1>
+        <p class="text-[11px] text-emerald-200">30-Day Meal System</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="switchTab('ai')" class="py-1.5 px-2.5 rounded-lg bg-emeraldBrand text-white font-semibold text-xs">
+        AI Chat
+      </button>
+      <button onclick="openEmailModal()" class="py-1.5 px-2.5 rounded-lg bg-amber-400 text-slateDeep font-semibold text-xs">
+        Tips
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 md:ml-64 lg:ml-72 pb-24 md:pb-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+      <!-- 1. DASHBOARD / HOME SECTION -->
+      <section id="section-home" class="tab-section space-y-6">
+        <div class="bg-gradient-to-br from-emeraldDeep via-emerald-800 to-emeraldBrand text-white rounded-3xl p-6 sm:p-8 shadow-lg relative overflow-hidden">
+          <div class="relative z-10 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-emerald-100 text-xs font-medium mb-4">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              Complete Nutrition, Video & AI Edition
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">Welcome to African BP Kitchen</h2>
+            <p class="text-emerald-100 text-sm sm:text-base leading-relaxed mb-6">
+              Enjoy delicious, everyday Nigerian & African meals designed to support healthy blood pressure—with short cooking videos, yoga & breathing routines, What-to-Avoid guide, and your built-in AI Kitchen Assistant.
+            </p>
+            <div class="flex flex-wrap gap-2.5">
+              <button onclick="switchTab('plan')" class="px-4 py-2.5 rounded-xl bg-white text-emeraldDeep font-semibold text-xs sm:text-sm shadow hover:bg-emerald-50 transition">
+                View Today's Meal
+              </button>
+              <button onclick="switchTab('avoid')" class="px-4 py-2.5 rounded-xl bg-rose-500 text-white font-semibold text-xs sm:text-sm shadow hover:bg-rose-400 transition">
+                What to Avoid
+              </button>
+              <button onclick="switchTab('recipes')" class="px-4 py-2.5 rounded-xl bg-emerald-900/60 border border-emerald-400/40 text-white font-semibold text-xs sm:text-sm hover:bg-emerald-900 transition">
+                Recipe Videos
+              </button>
+              <button onclick="switchTab('yoga')" class="px-4 py-2.5 rounded-xl bg-emerald-900/60 border border-emerald-400/40 text-white font-semibold text-xs sm:text-sm hover:bg-emerald-900 transition">
+                Yoga & Breathing
+              </button>
+              <button onclick="switchTab('video')" class="px-4 py-2.5 rounded-xl bg-amber-400 text-slateDeep font-semibold text-xs sm:text-sm shadow hover:bg-amber-300 transition">
+                Bonus Video Training
+              </button>
+            </div>
+          </div>
+          <div class="absolute -right-12 -bottom-12 w-56 h-56 rounded-full bg-emerald-400/10 pointer-events-none"></div>
+        </div>
+
+        <!-- Quick Stats Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/70 shadow-sm">
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Current Focus</p>
+            <div class="flex items-baseline justify-between mt-2">
+              <p class="text-2xl font-extrabold text-slateDeep" id="stat-current-day">Day 1</p>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emeraldLight text-emeraldDeep">of 30 Days</span>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/70 shadow-sm">
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Completed Days</p>
+            <div class="flex items-baseline justify-between mt-2">
+              <p class="text-2xl font-extrabold text-emeraldBrand" id="stat-completed-days">0</p>
+              <span class="text-xs font-medium text-slate-500" id="stat-completion-pct">0% complete</span>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200/70 shadow-sm">
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Market List Packed</p>
+            <div class="flex items-baseline justify-between mt-2">
+              <p class="text-2xl font-extrabold text-slateDeep" id="stat-market-packed">0 / 0</p>
+              <button onclick="switchTab('market')" class="text-xs font-semibold text-emeraldBrand hover:underline">Go to list →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Phase Overview Cards -->
+        <div>
+          <h3 class="text-lg font-bold text-slateDeep mb-3">Your 3-Phase Roadmap</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <button onclick="openPhase(1)" class="text-left bg-white rounded-2xl p-5 border border-slate-200/70 shadow-sm hover:border-emeraldBrand transition group">
+              <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emeraldDeep mb-3">Days 1 – 10</span>
+              <h4 class="font-bold text-slateDeep text-base group-hover:text-emeraldBrand transition">Phase 1: Reset & Swap</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Drop hidden sodium (bouillon cubes), switch to natural spices like iru, ginger & garlic, and lighten evening swallows.</p>
+            </button>
+            <button onclick="openPhase(2)" class="text-left bg-white rounded-2xl p-5 border border-slate-200/70 shadow-sm hover:border-emeraldBrand transition group">
+              <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 mb-3">Days 11 – 20</span>
+              <h4 class="font-bold text-slateDeep text-base group-hover:text-emeraldBrand transition">Phase 2: Flavor & Balance</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Master potassium-rich soups (efo riro, okro, ogbono), grilled proteins, and portion-smart unripe plantain & guinea corn meals.</p>
+            </button>
+            <button onclick="openPhase(3)" class="text-left bg-white rounded-2xl p-5 border border-slate-200/70 shadow-sm hover:border-emeraldBrand transition group">
+              <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 mb-3">Days 21 – 30</span>
+              <h4 class="font-bold text-slateDeep text-base group-hover:text-emeraldBrand transition">Phase 3: Lifestyle Mastery</h4>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Lock in your heart-smart Nigerian plate rhythm, evening walk habit, yoga breathing, and consistent BP monitoring.</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Backup & Support Footer Card -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h4 class="font-bold text-slateDeep text-sm">Save / Backup Your Progress</h4>
+            <p class="text-xs text-slate-600 mt-0.5">Switching phones? Download a backup file of your 30-day check-ins, market list, and BP readings.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button onclick="exportBackupJson()" class="px-3.5 py-2 rounded-xl bg-emeraldDeep text-white text-xs font-semibold hover:bg-emerald-900 transition">
+              Export Backup (.json)
+            </button>
+            <label class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-semibold hover:bg-slate-200 transition cursor-pointer">
+              Restore Backup
+              <input type="file" id="import-backup-input" accept="application/json" class="hidden" onchange="importBackupJson(event)" />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 30-DAY MEAL PLAN SECTION -->
+      <section id="section-plan" class="tab-section hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slateDeep">30-Day Meal Plan</h2>
+            <p class="text-sm text-slate-600">Select a phase and day to view your Breakfast, Lunch, Dinner & Snack. Tap <strong>Swap Meal</strong> if you don't have an ingredient.</p>
+          </div>
+          <div class="bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm flex items-center gap-3">
+            <span class="text-xs font-semibold text-slate-600">Progress:</span>
+            <div class="w-28 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div id="plan-progress-bar" class="h-full bg-emeraldBrand transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <span id="plan-progress-text" class="text-xs font-bold text-emeraldDeep">0/30</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterPhase(0)" class="phase-btn px-4 py-2 rounded-xl text-xs font-semibold bg-emeraldDeep text-white" data-phase="0">All 30 Days</button>
+          <button onclick="filterPhase(1)" class="phase-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700" data-phase="1">Phase 1 (1–10)</button>
+          <button onclick="filterPhase(2)" class="phase-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700" data-phase="2">Phase 2 (11–20)</button>
+          <button onclick="filterPhase(3)" class="phase-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700" data-phase="3">Phase 3 (21–30)</button>
+        </div>
+        <div id="day-pills" class="flex gap-2 overflow-x-auto pb-2 no-scrollbar"></div>
+        <div id="active-day-card" class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200/80 shadow-sm space-y-5"></div>
+      </section>
+
+      <!-- 3. WHAT TO AVOID SECTION -->
+      <section id="section-avoid" class="tab-section hidden space-y-5">
+        <div>
+          <h2 class="text-2xl font-extrabold text-rose-700">What to Avoid (Complete Checklist)</h2>
+          <p class="text-sm text-slate-600">Cut or swap these everyday triggers to protect your blood pressure readings naturally.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-rose-200 shadow-sm space-y-2.5">
+            <h3 class="font-bold text-rose-700 text-base">1. Hidden Salt & Seasonings</h3>
+            <ul class="text-sm text-slate-700 space-y-2 list-disc pl-5 leading-relaxed">
+              <li><strong>Multiple bouillon cubes (Maggi/Knorr/Royco):</strong> Loaded with sodium. Swap with <em>iru</em> (locust beans), garlic, ginger, crayfish, thyme & curry.</li>
+              <li><strong>Table salt added while eating:</strong> Remove the salt shaker from your dining table.</li>
+              <li><strong>Instant noodles & seasoning sachets:</strong> Extremely high sodium—skip or use only natural spices.</li>
+              <li><strong>Canned/processed meats & fish:</strong> Corned beef, sardines in brine, sausages, and hot dogs.</li>
+            </ul>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-rose-200 shadow-sm space-y-2.5">
+            <h3 class="font-bold text-rose-700 text-base">2. Drinks & Stimulants</h3>
+            <ul class="text-sm text-slate-700 space-y-2 list-disc pl-5 leading-relaxed">
+              <li><strong>Sugary Zobo & bottled soft drinks:</strong> Drink unsweetened Zobo flavored with ginger, cloves, pineapple peel, or dates instead.</li>
+              <li><strong>Excess alcohol & beer:</strong> Raises blood pressure and weakens sleep quality.</li>
+              <li><strong>Energy drinks & excess caffeine:</strong> Can spike systolic BP rapidly.</li>
+            </ul>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-rose-200 shadow-sm space-y-2.5">
+            <h3 class="font-bold text-rose-700 text-base">3. Heavy Oils, Fried & Refined Foods</h3>
+            <ul class="text-sm text-slate-700 space-y-2 list-disc pl-5 leading-relaxed">
+              <li><strong>Deep-fried foods (akara, puff-puff, fried dodo, fried meat):</strong> Swap with steamed moi-moi, boiled/roasted plantain, or grilled fish.</li>
+              <li><strong>Flooding soups with palm oil:</strong> Measure 1–2 tbsp per pot or skim excess oil off the top.</li>
+              <li><strong>Heavy white-flour snacks & late-night swallows:</strong> Keep dinner light and finish eating 2–3 hours before bed.</li>
+            </ul>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-rose-200 shadow-sm space-y-2.5">
+            <h3 class="font-bold text-rose-700 text-base">4. Daily Habits & Medication Safety</h3>
+            <ul class="text-sm text-slate-700 space-y-2 list-disc pl-5 leading-relaxed">
+              <li><strong>Smoking & secondhand smoke:</strong> Narrows blood vessels immediately.</li>
+              <li><strong>Frequent NSAID painkillers (ibuprofen/diclofenac):</strong> Can raise BP—always check with your doctor or pharmacist.</li>
+              <li><strong>Chronic stress & poor sleep:</strong> Use the short breathing & yoga videos daily.</li>
+              <li><strong>Stopping prescribed BP medication abruptly:</strong> Never stop meds without your doctor's approval.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. LOCAL FOOD SWAPS GUIDE -->
+      <section id="section-swaps" class="tab-section hidden space-y-5">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slateDeep">Local Food Swaps Guide</h2>
+          <p class="text-sm text-slate-600">Smart Nigerian swaps that cut hidden salt and excess oil while keeping rich local flavor.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input type="text" id="swap-search" placeholder="Search swaps (e.g., Maggi, garri, palm oil, meat)..."
+            class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emeraldBrand" />
+          <select id="swap-category" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emeraldBrand">
+            <option value="All">All Categories</option>
+            <option value="Swallows">Swallows</option>
+            <option value="Soups & Stews">Soups & Stews</option>
+            <option value="Proteins">Proteins</option>
+            <option value="Spices & Seasonings">Spices & Seasonings</option>
+            <option value="Snacks">Snacks</option>
+            <option value="Drinks">Drinks</option>
+          </select>
+        </div>
+        <div id="swaps-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- 5. PORTION & SPICE CHEAT SHEET -->
+      <section id="section-cheatsheet" class="tab-section hidden space-y-5">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slateDeep">Portion & Spice Cheat Sheet</h2>
+          <p class="text-sm text-slate-600">Keep this 1-screen guide handy while cooking, plating, or eating out at Nigerian parties and restaurants.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm space-y-3">
+            <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg bg-emeraldLight text-emeraldDeep">Natural Flavor Rules</span>
+            <h3 class="font-bold text-slateDeep text-base">Iru vs. Bouillon Cubes</h3>
+            <ul class="text-sm text-slate-700 space-y-2 list-disc pl-5 leading-relaxed">
+              <li><strong>Drop cubes gradually:</strong> Cut seasoning cubes from 3–4 per pot down to 0–1, replacing the depth with <strong>1–2 tbsp locust beans (iru/dawadawa)</strong> and ground crayfish.</li>
+              <li><strong>Build an aroma base:</strong> Blend fresh ginger, garlic, onions, thyme, and tatashe—cook them gently before adding protein.</li>
+              <li><strong>Watch hidden salt:</strong> Stockfish, dried salted fish, instant noodle sachets, and store-bought stews carry heavy sodium even when they don't taste salty.</li>
+            </ul>
+          </div>
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm space-y-3">
+            <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900">Oil & Swallow Measures</span>
+            <h3 class="font-bold text-slateDeep text-base">Spoon & Fist Portions</h3>
+            <ul class="text-sm text-slate-700 space-y-2 list-disc pl-5 leading-relaxed">
+              <li><strong>Palm / cooking oil:</strong> Measure with a spoon—<strong>1 to 2 tablespoons</strong> per small pot of soup or stew instead of free-pouring.</li>
+              <li><strong>Evening swallow:</strong> Keep unripe plantain, guinea corn, or oatmeal swallow to roughly <strong>1 closed fist</strong> size.</li>
+              <li><strong>Leafy greens:</strong> Fill <strong>half your bowl</strong> with <em>ugu</em>, spinach, okro, or cabbage to naturally boost potassium and fullness.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. BONUS VIDEO TRAINING (Google Drive Orientation Video) -->
+      <section id="section-video" class="tab-section hidden space-y-5">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slateDeep">Bonus Video Training</h2>
+          <p class="text-sm text-slate-600">Watch your exclusive African BP Kitchen orientation video directly inside the app.</p>
+        </div>
+        <div class="bg-white rounded-3xl p-4 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-900 shadow-inner" oncontextmenu="return false;">
+            <iframe
+              src="https://drive.google.com/file/d/1vJQI5rACWmsbi2jddHy3h33T2TOSRo07/preview"
+              class="absolute inset-0 w-full h-full border-0"
+              allow="autoplay; fullscreen"
+              allowfullscreen
+              title="African BP Kitchen Bonus Video">
+            </iframe>
+            <div class="absolute top-0 right-0 w-16 h-16 z-10" aria-hidden="true"></div>
+          </div>
+          <p class="text-xs text-slate-500 text-center pt-1">Video plays directly inside this app.</p>
+        </div>
+      </section>
+
+      <!-- 7. SHORT RECIPE VIDEOS (YouTube) -->
+      <section id="section-recipes" class="tab-section hidden space-y-5">
+        <div>
+          <h2 class="text-2xl font-extrabold text-emeraldDeep">Short Healthy Nigerian Recipe Videos</h2>
+          <p class="text-sm text-slate-600">Watch quick step-by-step demonstrations directly inside the app.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <article class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-2.5">
+            <h3 class="font-bold text-emeraldDeep text-sm">Healthy Zobo Drink (No Sugar Added) — Ify's Kitchen (1 min)</h3>
+            <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/0zbTSjCN1gg" allowfullscreen loading="lazy"></iframe>
+          </article>
+          <article class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-2.5">
+            <h3 class="font-bold text-emeraldDeep text-sm">Zobo Without Sugar (Dates & Ginger) — uduskitchen (49s)</h3>
+            <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/W9A17Du-H8o" allowfullscreen loading="lazy"></iframe>
+          </article>
+          <article class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-2.5">
+            <h3 class="font-bold text-emeraldDeep text-sm">Healthy Efo Riro (Vegetable Soup) — Zeelicious Foods (1m 31s)</h3>
+            <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/qz5AsrqOhNc" allowfullscreen loading="lazy"></iframe>
+          </article>
+          <article class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-2.5">
+            <h3 class="font-bold text-emeraldDeep text-sm">Oats & Plantain Swallow — Velvety Foodies (59s)</h3>
+            <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/K-I1qxrkcwM" allowfullscreen loading="lazy"></iframe>
+          </article>
+          <article class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-2.5">
+            <h3 class="font-bold text-emeraldDeep text-sm">Beans Porridge (No Palm Oil) — Perple (59s)</h3>
+            <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/d0zvggbgJqE" allowfullscreen loading="lazy"></iframe>
+          </article>
+          <article class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-2.5">
+            <h3 class="font-bold text-emeraldDeep text-sm">No-Palm-Oil High-Protein Moi Moi — Trim With Naija Foods (56s)</h3>
+            <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/S-zFJsy1JiU" allowfullscreen loading="lazy"></iframe>
+          </article>
+          <article class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-2.5 md:col-span-2">
+            <h3 class="font-bold text-emeraldDeep text-sm">Unripe Plantain Pottage — Kikifoodies (1 min)</h3>
+            <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/ZfDne00h5ww" allowfullscreen loading="lazy"></iframe>
+          </article>
+        </div>
+      </section>
+
+      <!-- 8. YOGA & BREATHING VIDEOS -->
+      <section id="section-yoga" class="tab-section hidden space-y-5">
+        <div>
+          <h2 class="text-2xl font-extrabold text-emeraldDeep">Short Yoga & Breathing for Blood Pressure</h2>
+          <p class="text-sm text-slate-600">Gentle daily movement and guided breathing to relax blood vessels and lower stress.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <article class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-2.5">
+            <h3 class="font-bold text-emeraldDeep text-sm">Box Breathing to Lower BP — BreathNow (53s)</h3>
+            <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/tpOsKrNW2xI" allowfullscreen loading="lazy"></iframe>
+          </article>
+          <article class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-2.5">
+            <h3 class="font-bold text-emeraldDeep text-sm">2-Min Breathing Exercise for High BP — BreathNow</h3>
+            <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/67zhHPNSSQo" allowfullscreen loading="lazy"></iframe>
+          </article>
+          <article class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-2.5">
+            <h3 class="font-bold text-emeraldDeep text-sm">4-7-8 Breathing Exercise — BreathNow (3m 24s)</h3>
+            <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/EzVd6nuPZD8" allowfullscreen loading="lazy"></iframe>
+          </article>
+          <article class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-2.5">
+            <h3 class="font-bold text-emeraldDeep text-sm">7-Min Morning Stretch for High BP — Caroline Jordan</h3>
+            <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/ltN4pnRX6z4" allowfullscreen loading="lazy"></iframe>
+          </article>
+          <article class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-2.5 md:col-span-2">
+            <h3 class="font-bold text-emeraldDeep text-sm">10-Min Yoga for High Blood Pressure — Natasha Teaches Yoga</h3>
+            <iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/L38SV5-4osQ" allowfullscreen loading="lazy"></iframe>
+          </article>
+        </div>
+      </section>
+
+      <!-- 9. MARKET LIST SHEET -->
+      <section id="section-market" class="tab-section hidden space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+          <div>
+            <h2 class="text-2xl font-extrabold text-slateDeep">Downloadable Market List Sheet</h2>
+            <p class="text-sm text-slate-600">Tick off items right on your phone at the market, print, or download as a sheet.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="downloadMarketList()" class="px-4 py-2 rounded-xl bg-emeraldDeep text-white text-xs font-semibold hover:bg-emerald-900 shadow">Download (.csv)</button>
+            <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs font-semibold hover:bg-slate-50">Print Sheet</button>
+            <button onclick="resetMarketList()" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-700 text-xs font-semibold hover:bg-rose-100">Reset</button>
+          </div>
+        </div>
+        <form id="custom-market-form" class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row gap-2 no-print">
+          <input type="text" id="custom-item-name" placeholder="Add custom item (e.g., Fresh Ugu bundle)" required
+            class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <select id="custom-item-cat" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+            <option>Grains & Swallows</option>
+            <option>Leaves & Vegetables</option>
+            <option>Proteins</option>
+            <option>Fruits & Healthy Snacks</option>
+            <option>Spices & Herbs</option>
+            <option>Oils & Pantry</option>
+          </select>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-emeraldBrand text-white text-sm font-semibold">+ Add Item</button>
+        </form>
+        <div id="market-categories" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- 10. BP & HABIT TRACKER -->
+      <section id="section-tracker" class="tab-section hidden space-y-5">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slateDeep">Daily BP & Habit Tracker</h2>
+          <p class="text-sm text-slate-600">Log your Morning/Evening readings and daily heart-smart habits.</p>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-900 leading-relaxed">
+          <strong>Important Note:</strong> African BP Kitchen is a nutrition and lifestyle educational tool—not medical advice. Always follow your doctor's instructions.
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Latest Reading</p>
+            <p class="text-xl font-extrabold text-slateDeep mt-1" id="bp-stat-latest">—</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Recent Average (Last 7)</p>
+            <p class="text-xl font-extrabold text-emeraldBrand mt-1" id="bp-stat-avg">—</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+            <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Salt-Free Streak</p>
+            <p class="text-xl font-extrabold text-emeraldDeep mt-1" id="bp-stat-streak">0 entries</p>
+          </div>
+        </div>
+        <form id="bp-form" class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Period</label>
+              <select id="bp-period" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                <option value="Morning">Morning</option>
+                <option value="Evening">Evening</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Systolic (Top)</label>
+              <input type="number" id="bp-sys" placeholder="e.g. 122" min="60" max="260" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Diastolic (Bottom)</label>
+              <input type="number" id="bp-dia" placeholder="e.g. 78" min="40" max="160" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Water (Glasses)</label>
+              <input type="number" id="bp-water" value="6" min="0" max="20" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-4 pt-1">
+            <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer"><input type="checkbox" id="bp-nosalt" class="w-4 h-4 accent-emeraldBrand rounded" /> Salt-free / No bouillon cubes today</label>
+            <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer"><input type="checkbox" id="bp-walk" class="w-4 h-4 accent-emeraldBrand rounded" /> Completed 20-min brisk walk</label>
+          </div>
+          <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emeraldDeep text-white font-semibold text-sm hover:bg-emerald-900 shadow">Save Today's Reading</button>
+        </form>
+        <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-slateDeep text-base">Reading History</h3>
+            <button onclick="clearBpHistory()" class="text-xs font-semibold text-rose-600 hover:underline">Clear All</button>
+          </div>
+          <div id="bp-history" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- 11. AI KITCHEN ASSISTANT (CHATBOT) -->
+      <section id="section-ai" class="tab-section hidden space-y-4">
+        <div>
+          <h2 class="text-2xl font-extrabold text-emeraldDeep">AI Kitchen Assistant</h2>
+          <p class="text-sm text-slate-600">Ask instant questions about Nigerian BP-friendly meals, Zobo, swaps, what to avoid, or yoga breathing—works offline right inside the app.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm flex flex-col h-[520px] overflow-hidden">
+          <div class="bg-emeraldDeep text-white px-5 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-amber-400 text-slateDeep flex items-center justify-center font-extrabold text-xs">AI</div>
+              <div>
+                <p class="font-bold text-sm leading-tight">BP Kitchen Coach</p>
+                <p class="text-[11px] text-emerald-200">Instant Meal & Lifestyle Helper</p>
+              </div>
+            </div>
+            <button onclick="clearChat()" class="text-[11px] text-emerald-200 hover:text-white underline">Clear chat</button>
+          </div>
+
+          <div id="chat-messages" class="flex-1 p-4 space-y-3 overflow-y-auto bg-cream/60 text-sm"></div>
+
+          <!-- Quick Prompt Chips -->
+          <div class="px-4 py-2 bg-creamSoft border-t border-slate-200/70 flex gap-2 overflow-x-auto no-scrollbar">
+            <button onclick="sendQuickPrompt('How do I make healthy Zobo?')" class="shrink-0 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-emeraldDeep hover:bg-emeraldLight">Healthy Zobo?</button>
+            <button onclick="sendQuickPrompt('What foods should I avoid?')" class="shrink-0 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-rose-700 hover:bg-rose-50">What to avoid?</button>
+            <button onclick="sendQuickPrompt('What can I replace Maggi cubes with?')" class="shrink-0 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-emeraldDeep hover:bg-emeraldLight">Swap Maggi?</button>
+            <button onclick="sendQuickPrompt('Give me a light dinner idea')" class="shrink-0 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-emeraldDeep hover:bg-emeraldLight">Light dinner?</button>
+            <button onclick="sendQuickPrompt('Best breathing exercise for BP?')" class="shrink-0 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-emeraldDeep hover:bg-emeraldLight">Yoga / Breathing?</button>
+          </div>
+
+          <form id="chat-form" class="p-3 bg-white border-t border-slate-200 flex gap-2">
+            <input type="text" id="chat-input" placeholder="Ask about a meal, ingredient, swap, or BP tip..." required
+              class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emeraldBrand" />
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emeraldDeep text-white font-bold text-sm hover:bg-emerald-900">Send</button>
+          </form>
+        </div>
+      </section>
+
+      <footer class="mt-10 pt-5 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500 no-print">
+        <p>Need help with your app? Contact support: <a href="mailto:josephnehemiah973@gmail.com" class="font-semibold text-emeraldDeep hover:underline">josephnehemiah973@gmail.com</a></p>
+        <p>© 2026 African BP Kitchen</p>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Navigation (Scrollable Clean Icons) -->
+  <nav id="mobile-nav" class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30 flex overflow-x-auto no-scrollbar py-2 px-1 shadow-lg no-print">
+    <button data-tab="home" class="mobile-nav-btn shrink-0 flex flex-col items-center gap-0.5 text-emeraldBrand text-[10px] font-semibold px-3 py-1">Home</button>
+    <button data-tab="plan" class="mobile-nav-btn shrink-0 flex flex-col items-center gap-0.5 text-slate-500 text-[10px] font-medium px-3 py-1">30 Days</button>
+    <button data-tab="avoid" class="mobile-nav-btn shrink-0 flex flex-col items-center gap-0.5 text-slate-500 text-[10px] font-medium px-3 py-1">Avoid</button>
+    <button data-tab="recipes" class="mobile-nav-btn shrink-0 flex flex-col items-center gap-0.5 text-slate-500 text-[10px] font-medium px-3 py-1">Recipes</button>
+    <button data-tab="yoga" class="mobile-nav-btn shrink-0 flex flex-col items-center gap-0.5 text-slate-500 text-[10px] font-medium px-3 py-1">Yoga</button>
+    <button data-tab="video" class="mobile-nav-btn shrink-0 flex flex-col items-center gap-0.5 text-slate-500 text-[10px] font-medium px-3 py-1">Bonus</button>
+    <button data-tab="market" class="mobile-nav-btn shrink-0 flex flex-col items-center gap-0.5 text-slate-500 text-[10px] font-medium px-3 py-1">Market</button>
+    <button data-tab="tracker" class="mobile-nav-btn shrink-0 flex flex-col items-center gap-0.5 text-slate-500 text-[10px] font-medium px-3 py-1">Track</button>
+    <button data-tab="ai" class="mobile-nav-btn shrink-0 flex flex-col items-center gap-0.5 text-slate-500 text-[10px] font-medium px-3 py-1">AI Chat</button>
+  </nav>
+
+  <!-- Floating AI Button (Desktop & Mobile Quick Access) -->
+  <button id="ai-fab" onclick="switchTab('ai')" class="fixed bottom-16 md:bottom-6 right-4 md:right-6 z-40 px-4 py-3 rounded-full bg-emeraldDeep hover:bg-emerald-900 text-white font-bold text-xs shadow-xl flex items-center gap-2 no-print">
+    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+    Ask AI Coach
+  </button>
+
+  <!-- Email Registration Modal -->
+  <div id="email-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
+      <button onclick="closeEmailModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 p-1">✕</button>
+      <h3 class="text-xl font-extrabold text-slateDeep">Daily Health Tips Inbox</h3>
+      <p class="text-sm text-slate-600 mt-1 mb-5">Save your details to receive practical Nigerian BP-friendly recipes, spice swaps, and daily encouragement.</p>
+      <form id="email-form" class="space-y-3">
+        <input type="text" id="sub-name" placeholder="First Name" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
+        <input type="email" id="sub-email" placeholder="you@example.com" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm" />
+        <button type="submit" class="w-full py-3 rounded-xl bg-emeraldDeep text-white font-semibold text-sm hover:bg-emerald-900">Save Preferences</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed top-5 right-5 z-50 hidden bg-slateDeep text-white px-4 py-3 rounded-xl shadow-xl text-sm font-medium"></div>
+
+  <script>
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    const mealPlan = [
+      { day: 1, phase: 1, b: "Oats with sliced banana, cinnamon & groundnuts (unsalted)", l: "Boiled unripe plantain with garden egg sauce & grilled mackerel", d: "Small wheat swallow with fresh okro soup (iru, no cubes) & fish", s: "Cucumber slices & unsweetened zobo" },
+      { day: 2, phase: 1, b: "Moi-moi (steamed with pepper, onions & iru, low oil) + pap", l: "Ofada rice (small portion) with ayamase-style green pepper stew (low oil)", d: "Efo riro (spinach) with boiled yam slices & grilled chicken breast", s: "2 small garden eggs + water" },
+      { day: 3, phase: 1, b: "Guinea corn pap with roasted beans & sliced pawpaw", l: "Beans porridge (no palm oil overload, blended pepper & crayfish)", d: "Unripe plantain swallow with light ogbono soup & titus fish", s: "Watermelon cubes & ginger tea" },
+      { day: 4, phase: 1, b: "Whole wheat bread (2 slices) with avocado mash & boiled egg", l: "Grilled tilapia with steamed cabbage, carrot & tomato salsa", d: "Light vegetable soup (edikang ikong, low oil) with small oatmeal swallow", s: "Unsalted tiger nuts (ofio) handful" },
+      { day: 5, phase: 1, b: "Oats cooked with grated apple, ginger & flaxseed", l: "Boiled sweet potato with fish pepper soup (scent leaf, uziza)", d: "Okro & spinach combo soup with small guinea corn swallow", s: "Orange slices & warm hibiscus tea" },
+      { day: 6, phase: 1, b: "Akara (air-fried or minimal oil) with unsweetened pap", l: "Brown rice jollof (fresh tomato/tatashe, garlic, no bouillon cubes)", d: "Roasted plantain (boli) with grilled fish & cucumber salad", s: "Sliced garden egg & carrot sticks" },
+      { day: 7, phase: 1, b: "Boiled yam with garden egg & locust bean (iru) sauce", l: "Egusi soup (light, steamed melon + plenty ugu) with fish & small wheat", d: "Catfish pepper soup with light herbs & boiled unripe plantain", s: "Unsweetened zobo with pineapple peel" },
+      { day: 8, phase: 1, b: "Oatmeal pancakes (banana + egg + oats) with cinnamon", l: "Ewa agoyin-style mashed beans (light onion-tomato sauce) + plantain", d: "Steamed fish with sautéed okra, bell peppers & turmeric", s: "Pawpaw bowl" },
+      { day: 9, phase: 1, b: "Millet pap with boiled egg & fresh tomatoes", l: "Grilled chicken thigh (skinless) with mixed veggie rice (low oil)", d: "Small unripe plantain swallow with bitterleaf soup (no cubes)", s: "Cucumber + lemon infused water" },
+      { day: 10, phase: 1, b: "Smoothie bowl: pawpaw, banana, oats & chia/groundnuts", l: "Boiled irish potato with sardine/mackerel tomato stew (fresh)", d: "Efo riro loaded with ugu/spinach & grilled croaker fish", s: "Handful of unsalted walnuts" },
+      { day: 11, phase: 2, b: "Oats with turmeric, ginger & diced pineapple", l: "Small brown rice with grilled turkey (skinless) & coleslaw", d: "Ogbono soup with extra okra & small oat swallow", s: "Unsweetened zobo & cucumber" },
+      { day: 12, phase: 2, b: "Steamed moi-moi with boiled unripe plantain", l: "Beans & sweet potato pottage (spiced with garlic, ginger & iru)", d: "Grilled mackerel with spicy tomato-onion sauce & steamed broccoli/ugu", s: "Garden eggs" },
+      { day: 13, phase: 2, b: "Wheat bread toast with peanut butter (unsalted) & banana", l: "Okro pepper soup with catfish & boiled yam (small)", d: "Small guinea corn swallow with light edikang ikong", s: "Watermelon" },
+      { day: 14, phase: 2, b: "Guinea corn pap with roasted groundnuts & pawpaw", l: "Ofada rice (portion-controlled) with fresh vegetable fish sauce", d: "Unripe plantain porridge with scent leaf & crayfish", s: "Fresh apple & cinnamon tea" },
+      { day: 15, phase: 2, b: "Boiled egg, avocado slices & cucumber-tomato salad", l: "Roasted boli with grilled titus & fresh pepper relish", d: "Efo riro with small oatmeal swallow & boiled chicken breast", s: "Unsalted roasted cashew nuts" },
+      { day: 16, phase: 2, b: "Oats cooked with grated coconut (small) & diced mango", l: "Stewed black-eyed beans with fresh mackerel", d: "Light egusi with generous ugu leaves & small wheat swallow", s: "Hibiscus (zobo) ginger cooler" },
+      { day: 17, phase: 2, b: "Millet pap with steamed moi-moi", l: "Grilled chicken pepper soup with carrots & cabbage", d: "Boiled unripe plantain with garden egg & iru sauce", s: "Orange & cucumber sticks" },
+      { day: 18, phase: 2, b: "Whole wheat wrap with scrambled egg, spinach & onion", l: "Brown rice stir-fry (green beans, carrots, garlic, grilled fish)", d: "Okro soup (fresh, slimy, no cubes) with small unripe plantain swallow", s: "Pawpaw slices" },
+      { day: 19, phase: 2, b: "Oatmeal porridge with mashed banana & ground flaxseed", l: "Yam pottage (light oil, plenty spinach & smoked fish)", d: "Grilled tilapia with sautéed cabbage, pepper & turmeric", s: "Garden egg + water" },
+      { day: 20, phase: 2, b: "Akara (baked/minimal oil) with unsweetened guinea corn pap", l: "Beans salad with avocado, tomatoes, cucumber & grilled fish", d: "Small guinea corn swallow with bitterleaf soup (lean fish)", s: "Lemon-ginger herbal tea" },
+      { day: 21, phase: 3, b: "Oats with sliced pawpaw, cinnamon & unsalted groundnuts", l: "Grilled croaker fish with boiled sweet potato & tomato salsa", d: "Efo riro loaded with leafy greens & small wheat swallow", s: "Unsweetened zobo" },
+      { day: 22, phase: 3, b: "Moi-moi with fresh cucumber & tomato salad", l: "Ofada rice with light ayamase-style green pepper stew & chicken", d: "Catfish pepper soup with uziza & small boiled unripe plantain", s: "Watermelon" },
+      { day: 23, phase: 3, b: "Boiled yam with garden egg sauce & boiled egg", l: "Beans & unripe plantain pottage (iru, crayfish, low oil)", d: "Light ogbono soup with small oatmeal swallow & fish", s: "Handful of tiger nuts" },
+      { day: 24, phase: 3, b: "Whole wheat toast with avocado & sliced grilled chicken", l: "Brown rice jollof with steamed mixed veggies & titus", d: "Okro & ugu soup with small unripe plantain swallow", s: "Orange slices" },
+      { day: 25, phase: 3, b: "Guinea corn pap with roasted beans", l: "Roasted boli with grilled mackerel & spicy cabbage slaw", d: "Edikang ikong (low oil) with small guinea corn swallow", s: "Cucumber slices & ginger tea" },
+      { day: 26, phase: 3, b: "Oatmeal banana pancakes with unsweetened hibiscus tea", l: "Chicken & vegetable pepper soup (scent leaf, garlic, ginger)", d: "Light egusi soup with extra spinach & boiled unripe plantain", s: "Fresh apple" },
+      { day: 27, phase: 3, b: "Millet pap with boiled egg & diced pawpaw", l: "Stewed beans with grilled tilapia & fresh garden egg", d: "Small wheat swallow with fresh okro soup & fish", s: "Unsalted walnuts" },
+      { day: 28, phase: 3, b: "Oats with turmeric, grated apple & groundnuts", l: "Grilled turkey breast with brown rice & sautéed greens", d: "Unripe plantain porridge with scent leaf & crayfish", s: "Hibiscus zobo cooler" },
+      { day: 29, phase: 3, b: "Steamed moi-moi with warm ginger-lemon water", l: "Yam & spinach pottage with smoked mackerel (low salt)", d: "Efo riro with grilled fish & cucumber salad", s: "Pawpaw cubes" },
+      { day: 30, phase: 3, b: "Celebration oats bowl with banana, pawpaw & cinnamon", l: "Ofada rice with grilled fish & fresh tomato-herb sauce", d: "Small unripe plantain swallow with okro soup & iru", s: "Unsweetened zobo & toast to your health!" }
+    ];
+
+    const mealSlotAlts = {
+      b: ["Oatmeal with sliced pawpaw, cinnamon & unsalted groundnuts", "Steamed moi-moi (low oil, iru) with unsweetened guinea corn pap", "Boiled unripe plantain with avocado mash & boiled egg", "Millet pap with roasted beans & cucumber slices"],
+      l: ["Grilled mackerel (titus) with boiled sweet potato & tomato-onion salsa", "Beans porridge (low palm oil, crayfish & fresh pepper) + cucumber", "Ofada rice (small portion) with steamed greens & grilled chicken breast", "Catfish pepper soup with scent leaf & small boiled yam"],
+      d: ["Fresh okro soup (iru, no cubes) with fish & small oatmeal swallow", "Efo riro loaded with ugu/spinach & grilled tilapia", "Light ogbono soup with extra okra & small unripe plantain swallow", "Steamed fish with sautéed cabbage, bell peppers & turmeric"],
+      s: ["2 garden eggs & unsweetened ginger zobo", "Cucumber slices & warm lemon-ginger tea", "Pawpaw or watermelon cubes", "Small handful of unsalted tiger nuts (ofio) or walnuts"]
+    };
+
+    const foodSwaps = [
+      { cat: "Swallows", old: "Large white garri / heavy pounded yam at night", swap: "Small unripe plantain, guinea corn, or oatmeal swallow", why: "Higher fiber, gentler on blood sugar & lighter for evening digestion." },
+      { cat: "Spices & Seasonings", old: "Multiple bouillon cubes (Maggi / Knorr) & heavy table salt", swap: "Locust beans (iru), crayfish, garlic, ginger, turmeric, scent leaf & thyme", why: "Cuts hidden sodium dramatically while boosting authentic African aroma." },
+      { cat: "Soups & Stews", old: "Bleached/floating palm oil in egusi or stews", swap: "Steamed melon (egusi) + double leafy greens (ugu/spinach) with 1–2 tbsp oil", why: "Increases potassium and lowers heavy saturated fat." },
+      { cat: "Proteins", old: "Deep-fried beef, ponmo, & salted stockfish", swap: "Grilled mackerel (titus), tilapia, catfish pepper soup, or skinless chicken", why: "Adds heart-friendly omega-3s with far less sodium and oil." },
+      { cat: "Snacks", old: "Gala, meat pie, chin-chin & salty plantain chips", swap: "Garden eggs, cucumber slices, unsalted tiger nuts, or pawpaw/watermelon", why: "Hydrating, potassium-rich, and free from trans fats & sodium." },
+      { cat: "Drinks", old: "Carbonated soft drinks & heavily sweetened zobo", swap: "Unsweetened zobo brewed with ginger, cloves & pineapple peel", why: "Hibiscus (zobo) is naturally linked to supporting healthy BP." }
+    ];
+
+    const defaultMarketItems = [
+      { id: "m1", cat: "Grains & Swallows", name: "Rolled oats (1–2 packs)", checked: false },
+      { id: "m2", cat: "Grains & Swallows", name: "Unripe plantain flour / whole unripe plantains", checked: false },
+      { id: "m3", cat: "Grains & Swallows", name: "Guinea corn or millet flour", checked: false },
+      { id: "m4", cat: "Grains & Swallows", name: "Ofada / brown rice", checked: false },
+      { id: "m5", cat: "Grains & Swallows", name: "Black-eyed beans / brown beans", checked: false },
+      { id: "m6", cat: "Leaves & Vegetables", name: "Ugu (fluted pumpkin) & Spinach (Efo)", checked: false },
+      { id: "m7", cat: "Leaves & Vegetables", name: "Fresh Okro & Cabbage", checked: false },
+      { id: "m8", cat: "Leaves & Vegetables", name: "Tomatoes, tatashe, shombo & onions", checked: false },
+      { id: "m9", cat: "Proteins", name: "Fresh Mackerel (Titus) & Tilapia / Catfish", checked: false },
+      { id: "m10", cat: "Proteins", name: "Skinless chicken breast / turkey", checked: false },
+      { id: "m11", cat: "Fruits & Healthy Snacks", name: "Garden eggs, Cucumbers & Pawpaw", checked: false },
+      { id: "m12", cat: "Spices & Herbs", name: "Locust beans (iru), garlic, ginger & hibiscus leaves", checked: false },
+      { id: "m13", cat: "Oils & Pantry", name: "Extra-virgin olive oil or light groundnut oil", checked: false }
+    ];
+
+    let completedDays = JSON.parse(localStorage.getItem("abpk_completed_days") || "[]");
+    let marketItems = JSON.parse(localStorage.getItem("abpk_market_items") || "null") || defaultMarketItems;
+    let bpHistory = JSON.parse(localStorage.getItem("abpk_bp_history") || "[]");
+    let customSwaps = JSON.parse(localStorage.getItem("abpk_meal_swaps") || "{}");
+    let activePhaseFilter = 0, activeDay = 1, toastTimer = null;
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-section").forEach(el => el.classList.add("hidden"));
+      document.getElementById(`section-${tabId}`).classList.remove("hidden");
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        if (btn.dataset.tab === tabId) btn.className = "nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all bg-emerald-800/80 text-white";
+        else if (btn.dataset.tab === "ai") btn.className = "nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all text-amber-300 hover:bg-emerald-800/50";
+        else btn.className = "nav-btn w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all text-emerald-100 hover:bg-emerald-800/50";
+      });
+      document.querySelectorAll(".mobile-nav-btn").forEach(btn => {
+        btn.className = btn.dataset.tab === tabId
+          ? "mobile-nav-btn shrink-0 flex flex-col items-center gap-0.5 text-emeraldBrand text-[10px] font-semibold px-3 py-1"
+          : "mobile-nav-btn shrink-0 flex flex-col items-center gap-0.5 text-slate-500 text-[10px] font-medium px-3 py-1";
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      updateStats();
+    }
+    document.querySelectorAll(".nav-btn, .mobile-nav-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add("hidden"), 2600);
+    }
+
+    function openPhase(p) { switchTab("plan"); filterPhase(p); }
+
+    function updateStats() {
+      const nextDay = mealPlan.find(m => !completedDays.includes(m.day))?.day || 30;
+      document.getElementById("stat-current-day").textContent = `Day ${nextDay}`;
+      document.getElementById("stat-completed-days").textContent = completedDays.length;
+      const pct = Math.round((completedDays.length / 30) * 100);
+      document.getElementById("stat-completion-pct").textContent = `${pct}% complete`;
+      document.getElementById("stat-market-packed").textContent = `${marketItems.filter(i => i.checked).length} / ${marketItems.length}`;
+      document.getElementById("plan-progress-bar").style.width = `${pct}%`;
+      document.getElementById("plan-progress-text").textContent = `${completedDays.length}/30`;
+    }
+
+    function filterPhase(phase) {
+      activePhaseFilter = phase;
+      document.querySelectorAll(".phase-btn").forEach(btn => {
+        btn.className = Number(btn.dataset.phase) === phase
+          ? "phase-btn px-4 py-2 rounded-xl text-xs font-semibold bg-emeraldDeep text-white"
+          : "phase-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700";
+      });
+      const filtered = phase === 0 ? mealPlan : mealPlan.filter(m => m.phase === phase);
+      if (!filtered.some(m => m.day === activeDay)) activeDay = filtered[0].day;
+      renderDayPills(filtered);
+      renderActiveDay();
+    }
+
+    function renderDayPills(list) {
+      document.getElementById("day-pills").innerHTML = list.map(m => {
+        const isDone = completedDays.includes(m.day), isActive = m.day === activeDay;
+        let cls = "shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition ";
+        cls += isActive ? "bg-emeraldBrand text-white border-emeraldBrand shadow-sm" : (isDone ? "bg-emeraldLight text-emeraldDeep border-emerald-300" : "bg-white text-slate-700 border-slate-200");
+        return `<button onclick="selectDay(${m.day})" class="${cls}">Day ${m.day} ${isDone ? "✓" : ""}</button>`;
+      }).join("");
+    }
+
+    function selectDay(day) {
+      activeDay = day;
+      renderDayPills(activePhaseFilter === 0 ? mealPlan : mealPlan.filter(m => m.phase === activePhaseFilter));
+      renderActiveDay();
+    }
+
+    function toggleDayComplete(day) {
+      completedDays = completedDays.includes(day) ? completedDays.filter(d => d !== day) : [...completedDays, day];
+      localStorage.setItem("abpk_completed_days", JSON.stringify(completedDays));
+      renderDayPills(activePhaseFilter === 0 ? mealPlan : mealPlan.filter(m => m.phase === activePhaseFilter));
+      renderActiveDay();
+      updateStats();
+    }
+
+    function swapMealSlot(day, slot) {
+      const key = `${day}_${slot}`, opts = mealSlotAlts[slot];
+      const base = mealPlan.find(m => m.day === day)[slot];
+      customSwaps[key] = opts[(opts.indexOf(customSwaps[key] || base) + 1) % opts.length];
+      localStorage.setItem("abpk_meal_swaps", JSON.stringify(customSwaps));
+      renderActiveDay();
+    }
+
+    function renderActiveDay() {
+      const item = mealPlan.find(m => m.day === activeDay), isDone = completedDays.includes(item.day);
+      const box = (slot, label, orig) => {
+        const val = customSwaps[`${item.day}_${slot}`] || orig;
+        return `<div class="p-4 rounded-2xl bg-creamSoft border border-slate-200/60 flex flex-col justify-between gap-2"><div><p class="text-xs font-bold text-emeraldDeep uppercase">${label}</p><p class="text-sm text-slateDeep font-medium mt-1">${escapeHtml(val)}</p></div><button onclick="swapMealSlot(${item.day}, '${slot}')" class="self-start text-[11px] font-semibold text-emeraldDeep underline">↻ Swap Meal</button></div>`;
+      };
+      document.getElementById("active-day-card").innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <h3 class="text-2xl font-extrabold text-slateDeep">Day ${item.day} Meal Plan</h3>
+          <button onclick="toggleDayComplete(${item.day})" class="px-5 py-2.5 rounded-xl text-sm font-semibold ${isDone ? 'bg-emeraldLight text-emeraldDeep' : 'bg-emeraldDeep text-white'}">${isDone ? '✓ Completed' : 'Mark Day as Completed'}</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          ${box('b', '🌅 Breakfast', item.b)}${box('l', '☀️ Lunch', item.l)}${box('d', '🌙 Dinner', item.d)}${box('s', '🍎 Snack & Drink', item.s)}
+        </div>`;
+    }
+
+    function renderSwaps() {
+      const q = document.getElementById("swap-search").value.toLowerCase();
+      const cat = document.getElementById("swap-category").value;
+      const filtered = foodSwaps.filter(s => (cat === "All" || s.cat === cat) && (!q || s.old.toLowerCase().includes(q) || s.swap.toLowerCase().includes(q)));
+      document.getElementById("swaps-grid").innerHTML = filtered.map(s => `
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-2.5">
+          <span class="inline-block text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">${escapeHtml(s.cat)}</span>
+          <div class="p-3 rounded-xl bg-rose-50 text-sm"><strong>Instead of:</strong> ${escapeHtml(s.old)}</div>
+          <div class="p-3 rounded-xl bg-emeraldLight/60 text-sm text-emeraldDeep"><strong>Swap with:</strong> ${escapeHtml(s.swap)}</div>
+          <p class="text-xs text-slate-600">${escapeHtml(s.why)}</p>
+        </div>`).join("");
+    }
+    document.getElementById("swap-search").addEventListener("input", renderSwaps);
+    document.getElementById("swap-category").addEventListener("change", renderSwaps);
+
+    function saveMarketItems() { localStorage.setItem("abpk_market_items", JSON.stringify(marketItems)); updateStats(); }
+    function renderMarketList() {
+      const cats = [...new Set(marketItems.map(i => i.cat))];
+      document.getElementById("market-categories").innerHTML = cats.map(cat => `
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+          <h3 class="font-bold text-emeraldDeep text-sm mb-3 pb-2 border-b border-slate-100">${escapeHtml(cat)}</h3>
+          <div class="space-y-2">
+            ${marketItems.filter(i => i.cat === cat).map(i => `
+              <label class="flex items-start gap-3 cursor-pointer">
+                <input type="checkbox" ${i.checked ? "checked" : ""} onchange="toggleMarketItem('${escapeHtml(i.id)}')" class="mt-0.5 w-4 h-4 accent-emeraldBrand" />
+                <span class="text-sm ${i.checked ? 'line-through text-slate-400' : 'text-slate-700'}">${escapeHtml(i.name)}</span>
+              </label>`).join("")}
+          </div>
+        </div>`).join("");
+    }
+    function toggleMarketItem(id) { const item = marketItems.find(i => i.id === id); if (item) { item.checked = !item.checked; saveMarketItems(); renderMarketList(); } }
+    document.getElementById("custom-market-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("custom-item-name").value.trim(), cat = document.getElementById("custom-item-cat").value;
+      if (!name) return;
+      marketItems.push({ id: "c" + Date.now(), cat, name, checked: false });
+      document.getElementById("custom-item-name").value = "";
+      saveMarketItems(); renderMarketList(); showToast("Item added!");
+    });
+    function resetMarketList() { marketItems = marketItems.map(i => ({ ...i, checked: false })); saveMarketItems(); renderMarketList(); }
+    function downloadMarketList() {
+      let csv = "\uFEFFCategory,Item,Status\n" + marketItems.map(i => `"${i.cat}","${i.name}","${i.checked ? 'Packed' : 'To Buy'}"`).join("\n");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "African-BP-Kitchen-Market-List.csv"; a.click();
+    }
+
+    function renderBpHistory() {
+      const box = document.getElementById("bp-history");
+      if (!bpHistory.length) {
+        document.getElementById("bp-stat-latest").textContent = "—";
+        document.getElementById("bp-stat-avg").textContent = "—";
+        document.getElementById("bp-stat-streak").textContent = "0 entries";
+        box.innerHTML = `<p class="text-sm text-slate-500 text-center py-6">No readings logged yet.</p>`;
+        return;
+      }
+      document.getElementById("bp-stat-latest").textContent = `${bpHistory[0].sys}/${bpHistory[0].dia} mmHg`;
+      const last7 = bpHistory.slice(0, 7);
+      document.getElementById("bp-stat-avg").textContent = `${Math.round(last7.reduce((s, r) => s + Number(r.sys), 0)/last7.length)}/${Math.round(last7.reduce((s, r) => s + Number(r.dia), 0)/last7.length)} mmHg`;
+      let streak = 0; for (const r of bpHistory) { if (r.noSalt) streak++; else break; }
+      document.getElementById("bp-stat-streak").textContent = `${streak} entries`;
+      box.innerHTML = bpHistory.map(r => `<div class="flex justify-between items-center p-3 rounded-2xl bg-creamSoft text-sm"><div><strong>${r.sys}/${r.dia} mmHg</strong> • ${r.period} (${r.date})</div><div class="text-xs text-emeraldDeep">${r.noSalt ? 'Salt-Free ' : ''}${r.walk ? '• 20m Walk' : ''}</div></div>`).join("");
+    }
+    document.getElementById("bp-form").addEventListener("submit", e => {
+      e.preventDefault();
+      bpHistory.unshift({ date: new Date().toLocaleDateString(), period: document.getElementById("bp-period").value, sys: Number(document.getElementById("bp-sys").value), dia: Number(document.getElementById("bp-dia").value), water: Number(document.getElementById("bp-water").value), noSalt: document.getElementById("bp-nosalt").checked, walk: document.getElementById("bp-walk").checked });
+      localStorage.setItem("abpk_bp_history", JSON.stringify(bpHistory)); e.target.reset(); document.getElementById("bp-water").value = 6; renderBpHistory(); showToast("Reading saved!");
+    });
+    function clearBpHistory() { bpHistory = []; localStorage.setItem("abpk_bp_history", "[]"); renderBpHistory(); }
+
+    function exportBackupJson() {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ completedDays, marketItems, bpHistory, customSwaps }, null, 2)], { type: "application/json" }));
+      a.download = "African-BP-Kitchen-Backup.json"; a.click();
+    }
+    function importBackupJson(e) {
+      const file = e.target.files?.[0]; if (!file) return;
+      const r = new FileReader(); r.onload = ev => { try { const p = JSON.parse(ev.target.result); completedDays = p.completedDays || []; marketItems = p.marketItems || defaultMarketItems; bpHistory = p.bpHistory || []; customSwaps = p.customSwaps || {}; filterPhase(0); renderMarketList(); renderBpHistory(); updateStats(); showToast("Backup restored!"); } catch { showToast("Invalid file."); } }; r.readAsText(file);
+    }
+
+    function openEmailModal() { document.getElementById("email-modal").classList.replace("hidden", "flex"); }
+    function closeEmailModal() { document.getElementById("email-modal").classList.replace("flex", "hidden"); }
+    document.getElementById("email-form").addEventListener("submit", e => { e.preventDefault(); closeEmailModal(); showToast("Preferences saved!"); });
+
+    // AI KITCHEN ASSISTANT LOGIC (Smart Offline Response Engine)
+    const chatBox = document.getElementById("chat-messages");
+    function addMsg(sender, text) {
+      const div = document.createElement("div");
+      div.className = sender === "user"
+        ? "ml-auto max-w-[85%] bg-emeraldDeep text-white px-4 py-2.5 rounded-2xl rounded-br-sm"
+        : "mr-auto max-w-[90%] bg-white border border-slate-200 text-slate-800 px-4 py-2.5 rounded-2xl rounded-bl-sm leading-relaxed";
+      div.innerHTML = escapeHtml(text).replace(/\n/g, "<br>");
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function getAiReply(q) {
+      const s = q.toLowerCase();
+      if (s.includes("zobo") || s.includes("hibiscus")) return "To make healthy BP-friendly Zobo:\n• Boil dried hibiscus leaves with fresh ginger, cloves & pineapple peel.\n• Skip white sugar completely—blend 3–5 pitted dates if you want natural sweetness.\n• Watch the 1-minute video in the 'Short Recipe Videos' tab!";
+      if (s.includes("avoid") || s.includes("stop") || s.includes("bad")) return "Top triggers to avoid:\n1. Multiple bouillon cubes (Maggi/Knorr) & table salt.\n2. Instant noodles & canned/processed meats.\n3. Sugary Zobo, soft drinks & excess alcohol.\n4. Deep-fried foods (akara, puff-puff, fried meat) & flooding soups with palm oil.\nOpen the 'What to Avoid' tab for the full checklist.";
+      if (s.includes("maggi") || s.includes("cube") || s.includes("salt") || s.includes("seasoning")) return "Swap bouillon cubes with:\n• Locust beans (iru / dawadawa)\n• Ground crayfish (low/no salt)\n• Fresh garlic, ginger, onions, thyme & curry.\nYour taste buds adjust in 7–10 days!";
+      if (s.includes("dinner") || s.includes("night") || s.includes("evening")) return "Light dinner ideas:\n• Grilled mackerel/catfish + fresh okro soup (iru, no cubes)\n• Efo riro loaded with ugu/spinach + small oatmeal swallow (1 closed fist)\n• Unripe plantain porridge with scent leaf.\nTry to finish dinner 2–3 hours before bed.";
+      if (s.includes("yoga") || s.includes("breath") || s.includes("stress")) return "Try Box Breathing (53s) or 4-7-8 Breathing (3m 24s) right inside the 'Yoga & Breathing' tab. Pair it with a gentle 20-minute evening walk to help lower stress and support healthy BP.";
+      if (s.includes("swallow") || s.includes("garri") || s.includes("eba") || s.includes("fufu")) return "Best BP-friendly swallows:\n• Unripe plantain swallow\n• Oats swallow (see the 59s video in Recipe Videos!)\n• Guinea corn / millet swallow.\nKeep portions to about 1 closed fist size.";
+      if (s.includes("bonus") || s.includes("video")) return "Tap 'Bonus Video Training' in the menu to watch the full orientation video, or check 'Short Recipe Videos' and 'Yoga & Breathing' for quick step-by-step clips.";
+      if (s.includes("bp") || s.includes("reading") || s.includes("high") || s.includes("medication")) return "Remember: African BP Kitchen is for nutrition & lifestyle support—never stop prescribed BP medication without your doctor's advice. Log your readings daily in the 'BP & Habit Tracker' tab to watch your trend.";
+      return "Great question! I can help you with:\n• Healthy Zobo & Nigerian recipes\n• Foods & habits to avoid\n• Bouillon cube / Maggi swaps\n• Light dinner & swallow ideas\n• Short yoga & breathing exercises.\nWhat would you like to check next?";
+    }
+
+    function sendQuickPrompt(text) {
+      addMsg("user", text);
+      setTimeout(() => addMsg("bot", getAiReply(text)), 220);
+    }
+
+    document.getElementById("chat-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const input = document.getElementById("chat-input");
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = "";
+      sendQuickPrompt(val);
+    });
+
+    function clearChat() {
+      chatBox.innerHTML = "";
+      addMsg("bot", "Hi! I'm your African BP Kitchen AI Coach. Ask me about Zobo, Maggi swaps, what to avoid, light dinners, or yoga breathing.");
+    }
+
+    filterPhase(0);
+    renderSwaps();
+    renderMarketList();
+    renderBpHistory();
+    updateStats();
+    clearChat();
+  </script>
+</body>
+</html>
